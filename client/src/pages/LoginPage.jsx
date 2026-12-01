@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Zap, ArrowRight, Globe } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { authAPI, setToken } from '../services/api';
+import { API_BASE_URL, authAPI, setToken } from '../services/api';
 
 export default function LoginPage() {
   const [showPass, setShowPass] = useState(false);
@@ -23,10 +23,7 @@ export default function LoginPage() {
   }, [navigate]);
 
   const socialSignIn = (provider) => {
-    const API_URL =
-      import.meta.env.VITE_API_URL || "http://localhost:5000/api";
-
-    window.location.href = `${API_URL}/auth/${provider}`;
+    window.location.href = `${API_BASE_URL}/auth/${provider}`;
   };
 
   const handleSubmit = async (e) => {
