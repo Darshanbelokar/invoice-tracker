@@ -18,10 +18,13 @@ const allowedOrigins = [
   'http://127.0.0.1:5173'
 ];
 
-// Add process.env.CLIENT_URL from Render if configured
-if (process.env.CLIENT_URL) {
-  allowedOrigins.push(process.env.CLIENT_URL);
-}
+const configuredClientOrigins = [
+  process.env.CLIENT_URL,
+  ...(process.env.CLIENT_URLS || '').split(',')
+]
+  .map((origin) => origin && origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+allowedOrigins.push(...configuredClientOrigins);
 
 // Middleware
 app.use(express.json());
