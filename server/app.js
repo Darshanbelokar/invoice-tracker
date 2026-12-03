@@ -46,12 +46,12 @@ app.use(passport.initialize());
 // Helper function to establish DB Connection before handling requests
 const connectDB = async () => {
   if (mongoose.connection.readyState >= 1) return;
-  if (!process.env.MONGO_URI) {
-    console.error('FATAL ERROR: MONGO_URI is missing in environment variables.');
+  if (!process.env.MONGODB_URI) {
+    console.error('FATAL ERROR: MONGODB_URI is missing in environment variables.');
     return;
   }
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect(process.env.MONGODB_URI);
     console.log('Successfully connected to MongoDB Atlas!');
   } catch (err) {
     console.error('MongoDB connection failed:', err.message);

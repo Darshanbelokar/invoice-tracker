@@ -11,11 +11,11 @@ const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
   try {
-    if (process.env.MONGO_URI) {
-      await mongoose.connect(process.env.MONGO_URI);
+    if (process.env.MONGODB_URI) {
+      await mongoose.connect(process.env.MONGODB_URI);
       console.log('Connected to MongoDB Atlas');
     } else {
-      console.warn('WARNING: MONGO_URI environment variable is missing.');
+      console.warn('WARNING: MONGODB_URI environment variable is missing.');
     }
 
     app.listen(PORT, () => {
